@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pendaftaran Grup</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f2f2f2;
+    padding:20px;
+}
+
+.box{
+    background:white;
+    max-width:420px;
+    margin:auto;
+    padding:20px;
+    border-radius:12px;
+}
+
+h2{
+    text-align:center;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:6px;
+    background:green;
+    color:white;
+    font-size:16px;
+}
+
+#error{
+    color:red;
+    text-align:center;
+    margin-top:10px;
+}
+
+#hasil{
+    display:none;
+    margin-top:20px;
+    text-align:center;
+}
+
+#hasil a{
+    color:green;
+    font-size:18px;
+    text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2 id="judul">
+Pendaftaran Grup
+</h2>
+
+<select id="bahasa"
+onchange="gantiBahasa()">
+
+<option value="id">
+Bahasa Indonesia
+</option>
+
+<option value="en">
+English
+</option>
+
+</select>
+
+<input type="text"
+id="nama"
+placeholder="Nama Lengkap"
+required>
+
+<input type="text"
+id="kota"
+placeholder="Kota"
+required>
+
+<input type="text"
+id="pulau"
+placeholder="Pulau"
+required>
+
+<input type="text"
+id="benua"
+placeholder="Benua"
+required>
+
+<input type="text"
+id="negara"
+placeholder="Negara"
+required>
+
+<input type="number"
+id="umur"
+placeholder="Umur"
+required>
+
+<label id="fotoText">
+Upload Bukti / Tangkap Layar TikTok
+</label>
+
+<input type="file"
+id="foto"
+required>
+
+<!-- TEMPAT SIMPAN LINK GRUP -->
+<input type="hidden"
+id="linkgrup"
+value="https://chat.whatsapp.com/HMhalEEUHhVCmCRSaMBNn6">
+
+<!-- NOMOR ADMIN -->
+<input type="hidden"
+id="adminwa"
+value="081947742513">
+
+<button onclick="daftar()"
+id="tombol">
+
+Daftar
+
+</button>
+
+<div id="error"></div>
+
+<div id="hasil">
+
+<p id="berhasil">
+Pendaftaran berhasil
+</p>
+
+<a id="tombolgrup"
+href="#"
+target="_blank">
+
+Masuk Grup WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+function daftar(){
+
+let umur =
+document.getElementById("umur").value;
+
+if(umur < 12){
+
+document.getElementById("error")
+.innerHTML =
+"Umur harus 12 tahun atau lebih";
+
+document.getElementById("hasil")
+.style.display = "none";
+
+return;
+
+}
+
+document.getElementById("error")
+.innerHTML = "";
+
+let nama =
+document.getElementById("nama").value;
+
+let kota =
+document.getElementById("kota").value;
+
+let pulau =
+document.getElementById("pulau").value;
+
+let benua =
+document.getElementById("benua").value;
+
+let negara =
+document.getElementById("negara").value;
+
+let umurUser =
+document.getElementById("umur").value;
+
+let grup =
+document.getElementById("linkgrup").value;
+
+let admin =
+document.getElementById("adminwa").value;
+
+/* PESAN WHATSAPP */
+
+let pesan =
+
+"Halo Admin%0A%0A" +
+
+"Ada pendaftaran baru%0A%0A" +
+
+"Nama: " + nama + "%0A" +
+
+"Kota: " + kota + "%0A" +
+
+"Pulau: " + pulau + "%0A" +
+
+"Benua: " + benua + "%0A" +
+
+"Negara: " + negara + "%0A" +
+
+"Umur: " + umurUser + "%0A%0A" +
+
+"Bukti tangkap layar sudah diupload.";
+
+/* KIRIM KE WHATSAPP */
+
+window.open(
+"https://wa.me/6285199303912" +
+admin +
+"?text=" +
+pesan
+);
+
+/* TAMPILKAN LINK GRUP */
+
+document.getElementById("tombolgrup")
+.href = grup;https://chat.whatsapp.com/HMhalEEUHhVCmCRSaMBNn6
+
+document.getElementById("hasil")
+.style.display = "block";
+
+}
+
+/* GANTI BAHASA */
+
+function gantiBahasa(){
+
+let bahasa =
+document.getElementById("bahasa").value;
+
+if(bahasa == "en"){
+
+document.getElementById("judul")
+.innerHTML =
+"Group Registration";
+
+document.getElementById("nama")
+.placeholder =
+"Full Name";
+
+document.getElementById("kota")
+.placeholder =
+"City";
+
+document.getElementById("pulau")
+.placeholder =
+"Island";
+
+document.getElementById("benua")
+.placeholder =
+"Continent";
+
+document.getElementById("negara")
+.placeholder =
+"Country";
+
+document.getElementById("umur")
+.placeholder =
+"Age";
+
+document.getElementById("fotoText")
+.innerHTML =
+"Upload Proof / TikTok Screenshot";
+
+document.getElementById("tombol")
+.innerHTML =
+"Register";
+
+document.getElementById("berhasil")
+.innerHTML =
+"Registration Successful";
+
+document.getElementById("tombolgrup")
+.innerHTML =
+"Join WhatsApp Group";
+
+}else{
+
+document.getElementById("judul")
+.innerHTML =
+"Pendaftaran Grup";
+
+document.getElementById("nama")
+.placeholder =
+"Nama Lengkap";
+
+document.getElementById("kota")
+.placeholder =
+"Kota";
+
+document.getElementById("pulau")
+.placeholder =
+"Pulau";
+
+document.getElementById("benua")
+.placeholder =
+"Benua";
+
+document.getElementById("negara")
+.placeholder =
+"Negara";
+
+document.getElementById("umur")
+.placeholder =
+"Umur";
+
+document.getElementById("fotoText")
+.innerHTML =
+"Upload Bukti / Tangkap Layar TikTok";
+
+document.getElementById("tombol")
+.innerHTML =
+"Daftar";
+
+document.getElementById("berhasil")
+.innerHTML =
+"Pendaftaran berhasil";
+
+document.getElementById("tombolgrup")
+.innerHTML =
+"Masuk Grup WhatsApp";
+
+}
+
+}
+
+</script>
+
+</body>
+  </html>
